@@ -59,8 +59,5 @@ def compute():
 
 @app.route('/health', methods=['GET'])
 def health_check():
-    
-    return jsonify({
-        'status': 'TODO'
-    })
+    return jsonify({'status': 'ok'}), 200
 
