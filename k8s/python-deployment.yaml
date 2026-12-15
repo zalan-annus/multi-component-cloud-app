@@ -15,7 +15,7 @@ spec:
     spec:
       containers: 
       - name: python-backend
-        image: zalkaa/python-backend:1.0
+        image: zalkaa/python-backend:1.1
         ports:
         - containerPort: 5000
         env:
