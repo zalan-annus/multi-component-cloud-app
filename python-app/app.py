@@ -83,10 +83,10 @@ def send_request(url):
         return None
 
 def generate_load():
-    backend_url = os.environ.get('BACKEND_URL', 'http://python-backend:5888')
-    seconds = int(os.environ.get('COMPUTE_DURATION', 5))
-    concurrency = int(os.environ.get('CONCURRENCY_REQUESTS', 3))
-    interval = float(os.environ.get('REQUEST_INTERVAL', 1))
+    backend_url = os.environ['BACKEND_URL']
+    seconds = int(os.environ['COMPUTE_DURATION'])
+    concurrency = int(os.environ['CONCURRENT_REQUESTS'])
+    interval = float(os.environ['REQUEST_INTERVAL'])
 
     url = f"{backend_url}/api/compute?seconds={seconds}"
     logging.info(f"Generating load to: {url}")
