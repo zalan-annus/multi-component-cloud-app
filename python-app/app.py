@@ -21,7 +21,7 @@ hostname = os.environ.get('HOSTNAME') or socket.gethostname()
 @app.route('/api/message', methods=['GET'])
 def get_message():
     return jsonify({
-        'message': 'Hello from Python!',
+        'message': 'Hello from Python, version 2.0!',
         'application': 'Kubernetes homework'
     })
 

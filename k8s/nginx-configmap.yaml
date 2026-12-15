@@ -19,7 +19,7 @@ data:
     </head>
 
     <body>
-        <h1>Multi-component Cloud App</h1>
+        <h1>Multi-component Cloud App - v2</h1>
         <div class="links">
             <a href="/api/message">Get backend message</a>
             <a href="/api/info">Get backend information</a>
