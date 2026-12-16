@@ -1,7 +1,7 @@
-python:
+backend:
   image:
-    repository: python-homework
-    tag: "1.0"
+    repository: zalkaa/python-backend
+    tag: "2.0"
   replicas: 2
   resources:
     requests:
@@ -20,11 +20,19 @@ nginx:
   replicas: 1
   service:
     type: NodePort
-    nodePort: 30080
+    nodePort: 30088
 
 loadGenerator:
   replicas: 1
   config:
+    backendUrl: "http://python-backend:5888"
     requestInterval: 1
     computeDuration: 5
     concurrentRequests: 3
+  resources:
+    requests:
+      cpu: "50m"
+      memory: "64Mi"
+    limits:
+      cpu: "200m"
+      memory: "128Mi"
