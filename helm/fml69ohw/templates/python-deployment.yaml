@@ -2,9 +2,9 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: python-backend
-  namespace: fml69o
+  namespace:  {{ .Release.Namespace }}
 spec:
-  replicas: 2
+  replicas: {{ .Values.backend.replicas }}
   selector:
     matchLabels:
       app: python-backend
@@ -15,7 +15,7 @@ spec:
     spec:
       containers: 
       - name: python-backend
-        image: zalkaa/python-backend:2.0
+        image: {{ .Values.backend.image.repository }}:{{ .Values.backend.image.tag }}
         ports:
         - containerPort: 5000
         env:
@@ -35,9 +35,9 @@ spec:
           periodSeconds: 10
         resources:
           requests:
-            memory: "128Mi"
-            cpu: "100m"
+            memory: {{ .Values.backend.resources.requests.memory }}
+            cpu: {{ .Values.backend.resources.requests.cpu }}
           limits:
-            memory: "256Mi"
-            cpu: "500m"
+            memory: {{ .Values.backend.resources.limits.memory }}
+            cpu: {{ .Values.backend.resources.limits.cpu }}
 

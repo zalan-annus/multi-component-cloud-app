@@ -5,6 +5,6 @@ metadata:
   namespace: {{ .Release.Namespace }}
 data:
   BACKEND_URL: {{ .Values.loadGenerator.config.backendUrl }}
-  REQUEST_INTERVAL: {{ .Values.loadGenerator.config.requestInterval }}
-  COMPUTE_DURATION: {{ .Values.loadGenerator.config.computeDuration }}
-  CONCURRENT_REQUESTS: {{ .Values.loadGenerator.config.concurrentRequests }}
+  REQUEST_INTERVAL: {{ .Values.loadGenerator.config.requestInterval | quote }}
+  COMPUTE_DURATION: {{ .Values.loadGenerator.config.computeDuration | quote }}
+  CONCURRENT_REQUESTS: {{ .Values.loadGenerator.config.concurrentRequests | quote }}

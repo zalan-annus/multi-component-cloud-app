@@ -2,7 +2,7 @@ kind: Service
 apiVersion: v1
 metadata:
   name: python-backend
-  namespace: fml69o
+  namespace:  {{ .Release.Namespace }}
 spec:
   type: ClusterIP
   selector:

@@ -65,4 +65,4 @@ data:
 kind: ConfigMap
 metadata:
   name: nginx-config
-  namespace: fml69o
+  namespace: {{ .Release.Namespace }}

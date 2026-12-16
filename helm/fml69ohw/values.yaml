@@ -21,6 +21,13 @@ nginx:
   service:
     type: NodePort
     nodePort: 30088
+  resources:
+    requests:
+      cpu: "50m"
+      memory: "64Mi"
+    limits:
+      cpu: "200m"
+      memory: "128Mi"
 
 loadGenerator:
   replicas: 1
