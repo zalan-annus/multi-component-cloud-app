@@ -1,0 +1,30 @@
+python:
+  image:
+    repository: python-homework
+    tag: "1.0"
+  replicas: 2
+  resources:
+    requests:
+      cpu: "100m"
+      memory: "128Mi"
+    limits:
+      cpu: "500m"
+      memory: "256Mi"
+
+hpa:
+  minReplicas: 2
+  maxReplicas: 5
+  targetCPUUtilizationPercentage: 50
+
+nginx:
+  replicas: 1
+  service:
+    type: NodePort
+    nodePort: 30080
+
+loadGenerator:
+  replicas: 1
+  config:
+    requestInterval: 1
+    computeDuration: 5
+    concurrentRequests: 3
